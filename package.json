@@ -1,6 +1,6 @@
 {
-  "name": "js-sec",
-  "version": "0.0.0-beta.0",
+  "name": "json-sec",
+  "version": "0.0.0",
   "type": "module",
   "license": "MIT",
   "publishConfig": {

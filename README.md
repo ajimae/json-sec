@@ -1,4 +1,4 @@
-# JsSec
+# json-sec
 
 ![Node Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen) ![TypeScript](https://img.shields.io/badge/typescript-6-blue) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -30,7 +30,7 @@
 
 ```bash
 git clone <repo-url>
-cd js-sec
+cd json-sec
 npm install
 ```
 

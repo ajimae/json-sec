@@ -5,7 +5,7 @@ import type { Keysets } from "../dist/index.d";
 
 const TOKEN_FILE = 'token.txt'
 
-const MASTER_SECRET = process.env.JS_SEC_SECRET || randomBytes(32).toString("hex");
+const MASTER_SECRET = process.env.JSON_SEC_SECRET || randomBytes(32).toString("hex");
 
 function deriveKey(label: string, length: number): Buffer {
   return createHash("sha256")

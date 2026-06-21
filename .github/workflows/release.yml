@@ -119,5 +119,5 @@ jobs:
           commit: "ci(changesets): version packages"
           title: "chore: version packages"
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

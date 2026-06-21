@@ -34,19 +34,26 @@ jobs:
     name: Changeset Check
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: yarn
 
       - run: yarn install --frozen-lockfile
-      - uses: changesets/action@v1
-        with:
-          createRelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+      - name: Check for changeset
+        run: |
+          if ! npx changeset status --since=origin/master 2>/dev/null; then
+            echo "No changeset found. Run 'yarn changeset' to create one."
+            exit 1
+          fi
 
   release:
     name: Version & Publish
